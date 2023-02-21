@@ -109,8 +109,9 @@ Calibration values required (unscaled g): `"acc": [ -1.1944, 1.0568, 0.2660 ], "
 
 This is the result of calibrating at all orientations, exporting the calibrations as CSV, and then analysing in Excel.
 
-The lsbs row indicates the possible error in factory Scale calibration - for my MPU6050, I could possibly adjust the Y and Z scales by 1 click to get more accuracy in acceleration readings.
+The lsbs row indicates the possible error in factory Scale calibration - for my MPU6050, I could possibly adjust the Y and Z scales by 1 click to reduce the scale error below 0.5 of an LSB, and get more accuracy in acceleration readings.
 
+I have not tried this yet ....
 
 <html xmlns:v="urn:schemas-microsoft-com:vml"
 xmlns:o="urn:schemas-microsoft-com:office:office"
