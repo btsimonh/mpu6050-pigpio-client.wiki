@@ -104,4 +104,83 @@ Calibration values required (unscaled g): `"acc": [ -1.1944, 1.0568, 0.2660 ], "
 
 </details>
 
+<details>
+  <summary>Multi-orientation calibration examination from one device</summary>
 
+This is the result of calibrating at all orientations, exporting the calibrations as CSV, and then analysing in Excel.
+
+The lsbs row indicates the possible error in factory Scale calibration - for my MPU6050, I could possibly adjust the Y and Z scales by 1 click to get more accuracy in acceleration readings.
+
+
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:///C:/Users/Simon/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
+<link rel=File-List
+href="file:///C:/Users/Simon/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
+<style>
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:11.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Calibri, sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+-->
+</style>
+</head>
+
+<body link="#0563C1" vlink="#954F72">
+
+  | ax | ay | az | gx | gy | gz |   | scales lsb
+-- | -- | -- | -- | -- | -- | -- | -- | --
+Xdown | -0.974 | 0.041 | 0.313 | -7.603 | 1.021 | -1.588 |   | 0.016667
+Ydown | -0.032 | -0.948 | 0.277 | -6.75 | 2.818 | -5.919 |   |  
+Zdown | 0.048 | -0.024 | -0.704 | -4.655 | 0.778 | -4.587 |   |  
+Xup | 1.017 | -0.014 | 0.262 | -4.958 | 0.898 | -2.509 |   |  
+Yup | 0.025 | 1.005 | 0.311 | -4.946 | 0.936 | -2.544 |   |  
+Zup | 0.02 | 0.009 | 1.317 | -4.947 | 0.919 | -2.541 |   |  
+diff x | -1.991 | 0.055 | 0.051 | -2.645 | 0.123 | 0.921 |   |  
+diff y | -0.057 | -1.953 | -0.034 | -1.804 | 1.882 | -3.375 |   |  
+diff x | 0.028 | -0.033 | -2.021 | 0.292 | -0.141 | -2.046 |   |  
+  |   |   |   |   |   |   |   |  
+Error | 0.009 | 0.047 | -0.021 |   |   |   |   |  
+lsbs | 0.27 | 1.41 | -0.63 |   |   |   |   |  
+</body>
+</html>
+
+</details>
