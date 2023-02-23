@@ -1,5 +1,7 @@
 # MPU6050 Calibration registers - including Fine Scale
 
+## Using the below information, it is possible to get excellent results from the MPU6050
+
 ## Hardware offsets
 
 The MPU6050 resets to a state where it has factory default hardware offsets for acceleration.
