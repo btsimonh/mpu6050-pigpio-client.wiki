@@ -89,6 +89,12 @@ Changing values in `(REG_n_FINE_GAIN & 0xf)` had no affect on acceleration - may
 
 Answers please on a postcard if you have the equipment/time to spin your MPU6050 at know rates, and establish any truth here....
 
+Note that measured Gyro offsets in different orientations are different (see the table in the expanding section below).
+
+If your MUP6050 use is on a platform where you are mainly at one orientation, I would recommend using the Gyro cal values and dmp.  With these, you will immediately get roll, pitch, yaw of stable zeros from the initial position.
+
+For a fully comprehensive calibration and operation at the highest accuracy, you may be able to calibrate the gyro at MANY orientations, and store a Gyro offset matrix of some sort, and extrapolate between them, then by observing the acceleration direction, adjust the gyro offsets dynamically to account for the current orientation.  How this would interact with the dmp auto-calibration is an open question - we simply don't know if the dmp auto calabrate of gyro is continuous or happens once after 8-10 seconds (observing the dmp memory may reveal this?).
+
 <details>
   <summary>Example offsets from one device</summary>
 
@@ -109,7 +115,9 @@ Calibration values required (unscaled g): `"acc": [ -1.1944, 1.0568, 0.2660 ], "
 
 This is the result of calibrating at all orientations, exporting the calibrations as CSV, and then analysing in Excel.
 
-The lsbs row indicates the possible error in factory Scale calibration - for my MPU6050, I could possibly adjust the Y and Z scales by 1 click to reduce the scale error below 0.5 of an LSB, and get more accuracy in acceleration readings.
+I swapped around the calibration rows so they were in order x,y,z - down then up.  Then the diff row is the difference of the values for up/down in each orientation.  The error row is the difference in the direction of gravity +2.  The lsbs row is error / (lsb in g) / 2, and if > 0.5 of < 0.5, could indicate that the scale value could be adjusted.
+
+For my MPU6050, I could possibly adjust the Y and Z scales by 1 click to reduce the scale error below 0.5 of an LSB, and get more accuracy in acceleration readings.
 
 I have not tried this yet ....
 
